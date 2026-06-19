@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Configuração Foundry</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="cabecalho">
+            <h1>Configuração Azure AI Foundry</h1>
+            <p>Dados de conexão do agente</p>
+        </div>
+
+        <div class="chat">
+
+            <p>Endpoint</p>
+            <input id="endpoint" value="{{ config.endpoint }}" style="width:100%;padding:12px;">
+
+            <br><br>
+
+            <p>API Key</p>
+            <input id="api_key" value="{{ config.api_key }}" style="width:100%;padding:12px;">
+
+            <br><br>
+
+            <p>Deployment</p>
+            <input id="deployment" value="{{ config.deployment }}" style="width:100%;padding:12px;">
+
+            <br><br>
+
+            <button onclick="salvarConfiguracao()">
+                Salvar Configuração
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        async function salvarConfiguracao() {
+
+            const endpoint = document.getElementById("endpoint").value;
+            const api_key = document.getElementById("api_key").value;
+            const deployment = document.getElementById("deployment").value;
+
+            const resposta = await fetch("/salvar-configuracao", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    endpoint,
+                    api_key,
+                    deployment
+                })
+            });
+
+            const dados = await resposta.json();
+
+            alert(dados.mensagem);
+        }
+
+    </script>
+
+</body>
+
+</html>

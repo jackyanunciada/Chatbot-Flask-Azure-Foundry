@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Agente Jaque</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="cabecalho">
+            <h1>Agente Jaque</h1>
+            <p>Meu primeiro chatbot com Azure AI Foundry</p>
+        </div>
+
+        <div class="chat" id="chat">
+
+            <div class="mensagem bot">
+                Olá Jaqueline! 👋
+            </div>
+
+        </div>
+
+        <div class="entrada">
+
+            <input
+                type="text"
+                id="mensagem"
+                placeholder="Digite sua mensagem..."
+            >
+
+            <button onclick="enviarMensagem()">
+                Enviar
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
